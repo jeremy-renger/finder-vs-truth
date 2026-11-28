@@ -1,0 +1,95 @@
+# finder-vs-truth v1 rules. Each rule targets a GENERAL bug pattern that is
+# valid in any JS/TS codebase; none references Juice Shop names or paths.
+rules:
+  - id: angular-bypass-security-trust
+    message: >-
+      DomSanitizer.bypassSecurityTrust* turns off Angular's XSS protection for
+      this value. If any part of it comes from users, URLs or APIs, it is an XSS sink.
+    languages: [typescript, javascript]
+    severity: WARNING
+    metadata: {category: security, cwe: "CWE-79", owasp: "A03:2021"}
+    pattern-either:
+      - pattern: $S.bypassSecurityTrustHtml(...)
+      - pattern: $S.bypassSecurityTrustScript(...)
+      - pattern: $S.bypassSecurityTrustUrl(...)
+      - pattern: $S.bypassSecurityTrustResourceUrl(...)
+      - pattern: $S.bypassSecurityTrustStyle(...)
+
+  - id: url-allowlist-substring-check
+    message: >-
+      URL allowlist checked with a substring test while looping over the list:
+      an attacker URL that merely CONTAINS an allowed URL (e.g. in a query
+      string) passes. Parse the URL and compare origin/host exactly.
+      (Open redirect / SSRF)
+    languages: [typescript, javascript]
+    severity: WARNING
+    metadata: {category: security, cwe: "CWE-601"}
+    patterns:
+      - pattern-either:
+          - pattern-inside: |
+              for (const $ALLOWED of $LIST) { ... }
+          - pattern-inside: |
+              for (let $ALLOWED of $LIST) { ... }
+          - pattern-inside: $LIST.some(($ALLOWED) => ...)
+          - pattern-inside: $LIST.find(($ALLOWED) => ...)
+      - pattern-either:
+          - pattern: $URL.includes($ALLOWED)
+          - pattern: $URL.indexOf($ALLOWED) !== -1
+          - pattern: $URL.indexOf($ALLOWED) > -1
+          - pattern: $URL.startsWith($ALLOWED)
+      - metavariable-regex:
+          metavariable: $LIST
+          regex: (?i).*(allow|white|trust|safe|permit).*
+
+  - id: mongo-filter-from-request
+    message: >-
+      A MongoDB filter value is taken straight from the request body. An object
+      like {"$ne": null} matches every document (NoSQL injection); with
+      multi/updateMany it changes them all. Cast to string / validate first.
+    languages: [typescript, javascript]
+    severity: ERROR
+    metadata: {category: security, cwe: "CWE-943"}
+    pattern-either:
+      - pattern: '$DB.update({ $K: req.body.$F }, ...)'
+      - pattern: '$DB.updateMany({ $K: req.body.$F }, ...)'
+      - pattern: '$DB.updateOne({ $K: req.body.$F }, ...)'
+      - pattern: '$DB.find({ $K: req.body.$F }, ...)'
+      - pattern: '$DB.findOne({ $K: req.body.$F }, ...)'
+      - pattern: '$DB.deleteMany({ $K: req.body.$F }, ...)'
+      - pattern: '$DB.remove({ $K: req.body.$F }, ...)'
+
+  - id: express-metrics-endpoint-no-auth
+    message: >-
+      A /metrics endpoint is registered with a single handler and no auth
+      middleware. Metrics often leak internals (versions, paths, user counts).
+    languages: [typescript, javascript]
+    severity: WARNING
+    metadata: {category: security, cwe: "CWE-200"}
+    pattern-either:
+      - pattern: "$APP.get('/metrics', $H)"
+      - pattern: "$APP.use('/metrics', $H)"
+
+  - id: rate-limit-key-from-forwarded-header
+    message: >-
+      Rate-limit key comes from a client-controlled X-Forwarded-For header, so a
+      client can reset its own limit by sending a new value each request.
+      Use the proxy-resolved IP (trust proxy) instead.
+    languages: [typescript, javascript]
+    severity: WARNING
+    metadata: {category: security, cwe: "CWE-307"}
+    pattern-regex: (?i)keyGenerator[\s\S]{0,120}x-forwarded-for
+
+  - id: llm-tool-limit-only-in-description
+    message: >-
+      AI tool schema: a numeric argument's limit is stated only in .describe()
+      text, not enforced with .max()/.min(). The model is ASKED to stay in range;
+      a prompt injection can make it pass any value. Enforce in the schema
+      and re-check server-side.
+    languages: [typescript, javascript]
+    severity: WARNING
+    metadata: {category: security, cwe: "CWE-20", owasp-llm: "LLM06 Excessive Agency"}
+    patterns:
+      - pattern: z.number().describe($D)
+      - metavariable-regex:
+          metavariable: $D
+          regex: (?i).*(max|maximum|min|minimum|at most|no more than|limit|up to).*

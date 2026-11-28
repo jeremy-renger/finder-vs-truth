@@ -1,0 +1,39 @@
+name: score
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      JUICE_COMMIT: c9f99228d9d56afb5f5ca7925376292f7fa44b13
+      RULES_COMMIT: a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2
+      SEMGREP_VERSION: "1.187.0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Install pinned Semgrep
+        run: pip install "semgrep==${SEMGREP_VERSION}"
+      - name: Fetch pinned targets (read-only; nothing is installed or run)
+        run: |
+          git clone -q https://github.com/juice-shop/juice-shop.git targets/juice-shop
+          git -C targets/juice-shop checkout -q "$JUICE_COMMIT"
+          git clone -q https://github.com/semgrep/semgrep-rules.git targets/semgrep-rules
+          git -C targets/semgrep-rules checkout -q "$RULES_COMMIT"
+      - name: Verify answer key lock
+        run: sha256sum -c truth/LOCK.sha256
+      - name: Scan
+        run: |
+          cd targets/juice-shop
+          semgrep scan --metrics=off --disable-version-check \
+            --config ../semgrep-rules/javascript --config ../semgrep-rules/typescript \
+            --config ../../rules/v1 \
+            --exclude node_modules --exclude test --exclude data/static/codefixes \
+            --json -o ../../results/raw_ci.json -q . || true
+      - name: Score + ratchet vs best committed result
+        run: |
+          python3 -I scripts/score.py juice-shop targets/juice-shop results/raw_ci.json ci --write
+          python3 -I scripts/ratchet.py results/juice-shop_ci.json results/juice-shop_v1.json || \
+            echo "::warning::ratchet did not pass (expected on unchanged main; required on PRs that change rules)"

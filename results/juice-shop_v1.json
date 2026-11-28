@@ -1,0 +1,106 @@
+{
+ "label": "v1",
+ "target": "juice-shop",
+ "target_commit": "c9f99228d9d56afb5f5ca7925376292f7fa44b13",
+ "findings": 78,
+ "truth_lines": 29,
+ "recall_lines": 0.483,
+ "precision_floor": 0.192,
+ "challenges_found": 17,
+ "challenges_total": 27,
+ "detected": [
+  "accessLogDisclosureChallenge",
+  "chatbotGreedyInjectionChallenge",
+  "chatbotPromptInjectionChallenge",
+  "dbSchemaChallenge",
+  "directoryListingChallenge",
+  "exposedMetricsChallenge",
+  "forgedReviewChallenge",
+  "localXssChallenge",
+  "loginAdminChallenge",
+  "loginBenderChallenge",
+  "loginJimChallenge",
+  "noSqlReviewsChallenge",
+  "redirectChallenge",
+  "resetPasswordMortyChallenge",
+  "restfulXssChallenge",
+  "unionSqlInjectionChallenge",
+  "xssBonusChallenge"
+ ],
+ "missed": [
+  "adminSectionChallenge",
+  "changeProductChallenge",
+  "passkeyCredentialOverwriteChallenge",
+  "passkeySignatureChallenge",
+  "redirectCryptoCurrencyChallenge",
+  "registerAdminChallenge",
+  "scoreBoardChallenge",
+  "tokenSaleChallenge",
+  "weakPasswordChallenge",
+  "web3SandboxChallenge"
+ ],
+ "noisiest_rules": [
+  [
+   "prototype-pollution-assignment",
+   17
+  ],
+  [
+   "angular-bypass-security-trust",
+   9
+  ],
+  [
+   "html-in-template-string",
+   6
+  ],
+  [
+   "express-check-directory-listing",
+   5
+  ],
+  [
+   "express-res-sendfile",
+   4
+  ]
+ ],
+ "rules_that_hit": [
+  [
+   "angular-bypass-security-trust",
+   2
+  ],
+  [
+   "sequelize-raw-query",
+   2
+  ],
+  [
+   "express-sequelize-injection",
+   2
+  ],
+  [
+   "tainted-sql-string",
+   2
+  ],
+  [
+   "express-check-directory-listing",
+   2
+  ],
+  [
+   "url-allowlist-substring-check",
+   1
+  ],
+  [
+   "llm-tool-limit-only-in-description",
+   1
+  ],
+  [
+   "mongo-filter-from-request",
+   1
+  ],
+  [
+   "rate-limit-key-from-forwarded-header",
+   1
+  ],
+  [
+   "express-metrics-endpoint-no-auth",
+   1
+  ]
+ ]
+}

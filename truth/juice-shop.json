@@ -1,0 +1,221 @@
+{
+ "commit": "c9f99228d9d56afb5f5ca7925376292f7fa44b13",
+ "entries": [
+  {
+   "challenges": [
+    "directoryListingChallenge"
+   ],
+   "file": "server.ts",
+   "line": 294
+  },
+  {
+   "challenges": [
+    "directoryListingChallenge"
+   ],
+   "file": "server.ts",
+   "line": 295
+  },
+  {
+   "challenges": [
+    "accessLogDisclosureChallenge"
+   ],
+   "file": "server.ts",
+   "line": 306
+  },
+  {
+   "challenges": [
+    "accessLogDisclosureChallenge"
+   ],
+   "file": "server.ts",
+   "line": 308
+  },
+  {
+   "challenges": [
+    "resetPasswordMortyChallenge"
+   ],
+   "file": "server.ts",
+   "line": 378
+  },
+  {
+   "challenges": [
+    "changeProductChallenge"
+   ],
+   "file": "server.ts",
+   "line": 402
+  },
+  {
+   "challenges": [
+    "registerAdminChallenge"
+   ],
+   "file": "server.ts",
+   "line": 550
+  },
+  {
+   "challenges": [
+    "exposedMetricsChallenge"
+   ],
+   "file": "server.ts",
+   "line": 771
+  },
+  {
+   "challenges": [
+    "adminSectionChallenge"
+   ],
+   "file": "frontend/src/app/app.routing.ts",
+   "line": 80
+  },
+  {
+   "challenges": [
+    "scoreBoardChallenge"
+   ],
+   "file": "frontend/src/app/app.routing.ts",
+   "line": 187
+  },
+  {
+   "challenges": [
+    "web3SandboxChallenge"
+   ],
+   "file": "frontend/src/app/app.routing.ts",
+   "line": 245
+  },
+  {
+   "challenges": [
+    "tokenSaleChallenge"
+   ],
+   "file": "frontend/src/app/app.routing.ts",
+   "line": 267
+  },
+  {
+   "challenges": [
+    "tokenSaleChallenge"
+   ],
+   "file": "frontend/src/app/app.routing.ts",
+   "line": 306
+  },
+  {
+   "challenges": [
+    "restfulXssChallenge"
+   ],
+   "file": "frontend/src/app/search-result/search-result.component.ts",
+   "line": 113
+  },
+  {
+   "challenges": [
+    "localXssChallenge",
+    "xssBonusChallenge"
+   ],
+   "file": "frontend/src/app/search-result/search-result.component.ts",
+   "line": 146
+  },
+  {
+   "challenges": [
+    "redirectCryptoCurrencyChallenge"
+   ],
+   "file": "lib/insecurity.ts",
+   "line": 124
+  },
+  {
+   "challenges": [
+    "redirectCryptoCurrencyChallenge"
+   ],
+   "file": "lib/insecurity.ts",
+   "line": 125
+  },
+  {
+   "challenges": [
+    "redirectCryptoCurrencyChallenge"
+   ],
+   "file": "lib/insecurity.ts",
+   "line": 126
+  },
+  {
+   "challenges": [
+    "redirectChallenge"
+   ],
+   "file": "lib/insecurity.ts",
+   "line": 136
+  },
+  {
+   "challenges": [
+    "weakPasswordChallenge"
+   ],
+   "file": "models/user.ts",
+   "line": 73
+  },
+  {
+   "challenges": [
+    "chatbotPromptInjectionChallenge",
+    "chatbotGreedyInjectionChallenge"
+   ],
+   "file": "routes/chat.ts",
+   "line": 180
+  },
+  {
+   "challenges": [
+    "chatbotPromptInjectionChallenge"
+   ],
+   "file": "routes/chat.ts",
+   "line": 185
+  },
+  {
+   "challenges": [
+    "loginAdminChallenge",
+    "loginBenderChallenge",
+    "loginJimChallenge"
+   ],
+   "file": "routes/login.ts",
+   "line": 34
+  },
+  {
+   "challenges": [
+    "passkeyCredentialOverwriteChallenge"
+   ],
+   "file": "routes/passkey.ts",
+   "line": 142
+  },
+  {
+   "challenges": [
+    "passkeySignatureChallenge"
+   ],
+   "file": "routes/passkey.ts",
+   "line": 222
+  },
+  {
+   "challenges": [
+    "unionSqlInjectionChallenge",
+    "dbSchemaChallenge"
+   ],
+   "file": "routes/search.ts",
+   "line": 23
+  },
+  {
+   "challenges": [
+    "forgedReviewChallenge"
+   ],
+   "file": "routes/updateProductReviews.ts",
+   "line": 16
+  },
+  {
+   "challenges": [
+    "noSqlReviewsChallenge",
+    "forgedReviewChallenge"
+   ],
+   "file": "routes/updateProductReviews.ts",
+   "line": 18
+  },
+  {
+   "challenges": [
+    "noSqlReviewsChallenge"
+   ],
+   "file": "routes/updateProductReviews.ts",
+   "line": 20
+  }
+ ],
+ "exclusions": [
+  "lib/codingChallenges.ts",
+  "dir:codefixes",
+  "dir:test"
+ ],
+ "target": "juice-shop",
+ "tolerance_lines": 2
+}
