@@ -48,3 +48,6 @@ See `docs/LAB_SECURITY.md`. This repo holds only practice-app results and issues
 
 ## Progress
 `progress/skill_tree.csv` is the skill ladder with proof per skill. `progress/lab_log.csv` records every run, including the failed ones.
+
+## How this was built
+Maintainer: **Jeremy Renger**. This lab is AI-assisted, and its history says so: v0–v2 were implemented by Claude (Anthropic) to my plan and rules, which are a locked answer key, a ratchet, pinned versions and practice targets only. I set the problem, the rules and the acceptance gates, and I decide what merges. From v2 on, a merge waits for my hand spot-check of sampled findings. `progress/lab_log.csv` records who did what on each run.

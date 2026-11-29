@@ -1,6 +1,6 @@
 # Codex brief: v2 verifier (branch `v2-verifier`)
 
-**Status:** ready to send. **Send from Mon Dec 21** (lane cap ≤1 h/wk until Dec 20). Owner review ≈ 30 min. Claude reviews the branch before merge.
+**Status:** spec for the v2 verifier. Maintainer review ≈ 30 min; the branch is reviewed before merge.
 
 ## 1. Goal (one line)
 Add a **verifier** that labels every v1 finding `true`, `false` or `unsure`, with an evidence chain, and drops only findings it can show are `false`, so that **precision floor ≥ 30% at unchanged recall (48.3%, 14/29 lines, 17/27 challenges)**.
