@@ -1,0 +1,79 @@
+file,line,rule,label,one_line_evidence
+frontend/src/app/about/about.component.ts,117,html-in-template-string,true,feedback comment from DB interpolated into HTML (stored XSS)
+frontend/src/app/about/about.component.ts,120,angular-bypass-security-trust,true,same stored feedback HTML marked trusted
+frontend/src/app/administration/administration.component.ts,74,angular-bypass-security-trust,true,user email from DB rendered as trusted HTML (stored XSS)
+frontend/src/app/administration/administration.component.ts,74,html-in-template-string,true,user email from DB rendered as trusted HTML (stored XSS)
+frontend/src/app/administration/administration.component.ts,92,angular-bypass-security-trust,true,feedback comment marked trusted (stored XSS)
+frontend/src/app/data-export/data-export.component.ts,58,angular-bypass-security-trust,unsure,captcha image comes from server; server-generated SVG
+frontend/src/app/last-login-ip/last-login-ip.component.ts,40,angular-bypass-security-trust,true,"last login IP stored from client header, rendered as trusted HTML"
+frontend/src/app/last-login-ip/last-login-ip.component.ts,40,html-in-template-string,true,"last login IP stored from client header, rendered as trusted HTML"
+frontend/src/app/score-board/score-board.component.ts,103,angular-bypass-security-trust,unsure,challenge descriptions are author content from DB
+frontend/src/app/search-result/search-result.component.ts,113,angular-bypass-security-trust,true,author-tagged vulnerable line (key)
+frontend/src/app/search-result/search-result.component.ts,146,angular-bypass-security-trust,true,author-tagged vulnerable line (key)
+frontend/src/app/track-result/track-result.component.ts,49,angular-bypass-security-trust,true,order id from response reflects user input into trusted HTML
+frontend/src/app/track-result/track-result.component.ts,49,html-in-template-string,true,order id from response reflects user input into trusted HTML
+frontend/src/app/web3-sandbox/web3-sandbox.component.ts,243,unsafe-dynamic-method,unsure,user picks contract function in a sandbox by design
+frontend/src/assets/private/three.js,9879,prototype-pollution-assignment,false,bundled three.js r67 library code
+frontend/src/assets/private/three.js,11375,insecure-document-method,false,bundled three.js r67 library code
+frontend/src/assets/private/three.js,11375,insecure-innerhtml,false,bundled three.js r67 library code
+frontend/src/assets/private/three.js,22519,prototype-pollution-assignment,false,bundled three.js r67 library code
+frontend/src/assets/private/three.js,22520,prototype-pollution-assignment,false,bundled three.js r67 library code
+frontend/src/assets/private/three.js,22522,prototype-pollution-assignment,false,bundled three.js r67 library code
+frontend/src/assets/private/three.js,22523,prototype-pollution-assignment,false,bundled three.js r67 library code
+frontend/src/assets/private/three.js,22524,prototype-pollution-assignment,false,bundled three.js r67 library code
+frontend/src/assets/private/three.js,22526,prototype-pollution-assignment,false,bundled three.js r67 library code
+frontend/src/assets/private/three.js,22527,prototype-pollution-assignment,false,bundled three.js r67 library code
+frontend/src/assets/private/three.js,22528,prototype-pollution-assignment,false,bundled three.js r67 library code
+frontend/src/assets/private/three.js,22553,prototype-pollution-assignment,false,bundled three.js r67 library code
+frontend/src/assets/private/three.js,22554,prototype-pollution-assignment,false,bundled three.js r67 library code
+frontend/src/assets/private/three.js,22556,prototype-pollution-assignment,false,bundled three.js r67 library code
+frontend/src/assets/private/three.js,22557,prototype-pollution-assignment,false,bundled three.js r67 library code
+frontend/src/assets/private/three.js,22558,prototype-pollution-assignment,false,bundled three.js r67 library code
+frontend/src/assets/private/three.js,22560,prototype-pollution-assignment,false,bundled three.js r67 library code
+frontend/src/assets/private/three.js,22561,prototype-pollution-assignment,false,bundled three.js r67 library code
+frontend/src/assets/private/three.js,22562,prototype-pollution-assignment,false,bundled three.js r67 library code
+frontend/src/hacking-instructor/helpers/helpers.ts,49,prototype-pollution-loop,false,read-only traversal of config object; no write
+frontend/src/hacking-instructor/index.ts,126,insecure-document-method,unsure,hint text is static tutorial data
+frontend/src/hacking-instructor/index.ts,126,insecure-innerhtml,unsure,hint text is static tutorial data
+lib/antiCheat.ts,202,detect-non-literal-fs-filename,false,path comes from an internal map of source files
+lib/antiCheat.ts,202,path-join-resolve-traversal,false,path comes from an internal map of source files
+lib/codingChallenges.ts,77,detect-non-literal-regexp,false,"challengeKey parsed from repo source files, not request"
+lib/codingChallenges.ts,79,detect-non-literal-regexp,false,same as line 77
+lib/insecurity.ts,42,hardcoded-hmac-key,true,hard-coded HMAC key in source
+lib/insecurity.ts,54,hardcoded-jwt-secret,true,JWT signed with a private key embedded in source
+lib/insecurity.ts,136,url-allowlist-substring-check,true,author-tagged vulnerable line (key)
+lib/insecurity.ts,150,hardcoded-hmac-key,true,HMAC keyed with the embedded private key
+lib/startup/customizeApplication.ts,90,html-in-template-string,false,only operator config interpolated
+lib/utils.ts,142,detect-non-literal-regexp,false,all callers pass regex literals
+routes/captcha.ts,22,eval-detected,false,eval of expression built from random numbers and fixed operators
+routes/chat.ts,180,llm-tool-limit-only-in-description,true,author-tagged vulnerable line (key)
+routes/currentUser.ts,31,remote-property-injection,unsure,user-chosen keys copied from own user record onto a fresh object
+routes/fileServer.ts,32,express-res-sendfile,true,"traversal blocked, but poison-null-byte bypass of the extension check at this line"
+routes/keyServer.ts,14,express-res-sendfile,false,slash guard blocks traversal (exposure is a separate listing bug)
+routes/logfileServer.ts,14,express-res-sendfile,false,slash guard blocks traversal
+routes/login.ts,34,sequelize-raw-query,true,author-tagged vulnerable line (key)
+routes/login.ts,34,express-sequelize-injection,true,author-tagged vulnerable line (key)
+routes/login.ts,34,tainted-sql-string,true,author-tagged vulnerable line (key)
+routes/quarantineServer.ts,14,express-res-sendfile,false,slash guard blocks traversal
+routes/redirect.ts,18,unknown-value-in-redirect,true,redirect target passes a substring allowlist (open redirect)
+routes/redirect.ts,18,express-open-redirect,true,redirect target passes a substring allowlist (open redirect)
+routes/redirect.ts,29,url-allowlist-substring-check,true,same open-redirect logic
+routes/search.ts,23,sequelize-raw-query,true,author-tagged vulnerable line (key)
+routes/search.ts,23,express-sequelize-injection,true,author-tagged vulnerable line (key)
+routes/search.ts,23,tainted-sql-string,true,author-tagged vulnerable line (key)
+routes/updateProductReviews.ts,17,mongo-filter-from-request,true,author-tagged vulnerable line (key)
+routes/updateUserProfile.ts,38,mongo-filter-from-request,false,"Sequelize update with a string, not a Mongo filter"
+routes/userProfile.ts,65,eval-detected,true,eval of code taken from the username (SSTI)
+routes/userProfile.ts,65,code-string-concat,true,eval of code taken from the username (SSTI)
+routes/verify.ts,227,html-in-template-string,false,"template uses operator config only, in a comparison"
+routes/videoHandler.ts,71,unknown-value-with-script-tag,true,subtitle file content injected into a script tag
+server.ts,159,unsafe-formatstring,false,log message; every caller passes a literal name
+server.ts,273,express-check-directory-listing,unsure,directory listing of infrastructure folder; intent unclear
+server.ts,294,express-check-directory-listing,true,author-tagged vulnerable line (key)
+server.ts,298,express-check-directory-listing,false,.well-known listing is intended public metadata
+server.ts,302,express-check-directory-listing,true,directory listing exposes encryption keys
+server.ts,306,express-check-directory-listing,true,author-tagged vulnerable line (key)
+server.ts,378,rate-limit-key-from-forwarded-header,true,author-tagged vulnerable line (key)
+server.ts,716,express-metrics-endpoint-no-auth,true,second unauthenticated /metrics route
+server.ts,771,express-metrics-endpoint-no-auth,true,author-tagged vulnerable line (key)
+views/promotionVideo.pug,75,template-explicit-unescape,false,JS comparison inside a script. raw-text block
