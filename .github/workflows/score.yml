@@ -32,8 +32,12 @@ jobs:
             --config ../../rules/v1 \
             --exclude node_modules --exclude test --exclude data/static/codefixes \
             --json -o ../../results/raw_ci.json -q . || true
-      - name: Score + ratchet vs best committed result
+      - name: Verifier tests
+        run: pip install pytest && python3 -I -m pytest -q tests
+      - name: Verify, score, gate (v2 best = recall 0.483, precision floor 0.294)
         run: |
-          python3 -I scripts/score.py juice-shop targets/juice-shop results/raw_ci.json ci --write
-          python3 -I scripts/ratchet.py results/juice-shop_ci.json results/juice-shop_v1.json || \
-            echo "::warning::ratchet did not pass (expected on unchanged main; required on PRs that change rules)"
+          python3 -I scripts/verify.py targets/juice-shop results/raw_ci.json ci
+          python3 -I scripts/score.py juice-shop targets/juice-shop results/raw_ci_verified.json ci --write
+          python3 -I -c "import json,sys; r=json.load(open('results/juice-shop_ci.json')); sys.exit(0 if r['recall_lines']>=0.483 and r['precision_floor']>=0.294 else 'GATE FAIL: below v2')"
+          python3 -I scripts/ratchet.py results/juice-shop_ci.json results/juice-shop_v2.json || \
+            echo "::warning::ratchet did not pass (expected on unchanged main; required on PRs that change rules or checks)"

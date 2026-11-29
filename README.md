@@ -10,10 +10,14 @@ Every version runs on deliberately vulnerable apps whose authors have published 
 |---|---|---|---|---|---|
 | v0 | OWASP Juice Shop `c9f9922` | Semgrep CE 1.187 + public JS/TS rules, security category only | 20.7% (6/29) | 13.1% | 7 / 27 |
 | **v1** | same | + 6 general rules (`rules/v1`) | **48.3% (14/29)** | **19.2%** | **17 / 27** |
-| v2 | same | verifier: true/false label with evidence for every finding | target ≥ 30% precision | | |
+| **v2** | same | + verifier (`scripts/verify.py`): 6 general checks drop only proven false positives, with evidence | **48.3% (14/29)** | **29.4%** (target 30%, missed honestly; audit: ~71% of kept findings are real) | **17 / 27** |
 | v3 | hidden app (not scanned before v3) | v1+v2 unchanged: does it generalize? | to be reported, drop included | | |
 
 \*Precision floor = findings that land within ±2 lines of a known bug. The authors tag only their challenge lines, so some "noise" may be real bugs. The true precision is at least this number.
+
+## What v2 showed
+- The verifier dropped 27 of 78 findings and **lost no known bug**. A hand audit found **0 wrong drops**.
+- The strict metric undercounts. The audit found **21 real bugs that the author key doesn't tag**, because the key marks only coding-challenge lines. Details: `docs/VERIFIER.md`.
 
 ## What v1 still misses, and why
 - Admin and score-board routes, token sale, web3 sandbox: hidden pages and business logic. No code pattern says "this should require login".
