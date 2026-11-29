@@ -14,7 +14,7 @@ The lab runs deliberately broken apps and reads untrusted code, so it needs its 
 
 ## 3. Secrets
 - The lab needs no secrets. Never store tokens, API keys or `.env` files here.
-- Store platform logins (HackerOne, Bugcrowd, PortSwigger, Gray Swan) in Bitwarden by name, with 2FA on each.
+- Store platform logins (HackerOne, Bugcrowd, PortSwigger, Gray Swan) in a password manager, with 2FA on each.
 - Keep the lab separate from every other project's machine folders and cloud tokens.
 
 ## 4. Findings handling (embargo)
